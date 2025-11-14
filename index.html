@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leftover Chef</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <span class="chef-icon">👨‍🍳</span>
+            <span class="logo-text">Leftover Chef</span>
+        </div>
+        <nav>
+            <a href="#" class="nav-link" id="user-name">Tôi</a>
+            <a href="register.html" class="nav-link" id="register-link">Đăng ký</a>
+            <a href="login.html" class="nav-link" id="login-link">Đăng nhập</a>
+            <a href="#" class="nav-link" id="logout-link" style="display: none;" onclick="handleLogout()">Đăng xuất</a>
+            <span class="help-icon">❓</span>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="logo-large">
+                <h1>Leftover<br>Chef</h1>
+                <span class="chef-icon-large">👨‍🍳</span>
+            </div>
+            <p class="tagline">Không biết nên nấu món gì? Hãy để Leftover Chef giúp bạn!</p>
+            
+            <button class="btn-primary">Nguyên liệu của bạn</button>
+            
+            <div class="ingredient-inputs">
+                <div class="input-group">
+                    <input type="text" placeholder="Nhập nguyên liệu... (trứng, hành, phở mai, gà,...)">
+                    <button class="btn-remove">Xóa</button>
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Nhập nguyên liệu... (trứng, hành, phở mai, gà,...)">
+                    <button class="btn-remove">Xóa</button>
+                </div>
+            </div>
+            
+            <button class="btn-secondary">Thêm nguyên liệu</button>
+            <button class="btn-submit">Gợi ý món</button>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Recipe Selection Section -->
+        <section class="recipe-selection">
+            <div class="sidebar">
+                <div>
+                    <div class="sidebar-icon">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 8c-4 0-7 3-7 7v2h-4c-2 0-4 2-4 4v6h-2v4h2v4h-2v4h2v4h-2v4h2v2c0 2 2 4 4 4h20c2 0 4-2 4-4v-2h2v-4h-2v-4h2v-4h-2v-4h2v-4h-2v-6c0-2-2-4-4-4h-4v-2c0-4-3-7-7-7zm0 4c2 0 3 1 3 3v2h-6v-2c0-2 1-3 3-3zm-11 9h22v26h-22v-26zm4 4v4h14v-4h-14zm0 8v4h14v-4h-14zm0 8v4h14v-4h-14z"/>
+                            <circle cx="32" cy="28" r="2"/>
+                            <rect x="28" y="20" width="8" height="3" rx="1"/>
+                        </svg>
+                    </div>
+                    <h2>LỰA<br>CHỌN<br>BỞI</h2>
+                </div>
+                <div class="logo-sidebar">
+                    <strong>Leftover<br>Chef</strong>
+                </div>
+            </div>
+            
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="https://png.pngtree.com/background/20230522/original/pngtree-three-fried-eggs-served-on-a-plate-with-parsley-picture-image_2689344.jpg" alt="Trứng rán">
+                    <h3>Trứng rán</h3>
+                    <p class="time">15 phút</p>
+                    <p class="match">85% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 112</span>
+                        <span>❤️ 62</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://hotvteen.vn/wp-content/uploads/2023/01/mi-y-ca-chua2.jpg" alt="Mỳ Ý cà chua">
+                    <h3>Mỳ Ý cà chua</h3>
+                    <p class="time">30 phút</p>
+                    <p class="match">85% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 273</span>
+                        <span>❤️ 97</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://th.bing.com/th/id/OIP.MlTxVjaFRDHZHMKo6qkaKwHaE8?w=270&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.2&pid=1.7&rm=3&ucfimg=1" alt="Cháo Gà">
+                    <h3>Cháo Gà</h3>
+                    <p class="time">30 phút</p>
+                    <p class="match">75% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 3912</span>
+                        <span>❤️ 706</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://ttol.vietnamnetjsc.vn/images/2022/09/15/11/31/image002.jpg" alt="Cơm nắm rong biển">
+                    <h3>Cơm nắm rong biển</h3>
+                    <p class="time">5 phút</p>
+                    <p class="match">60% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 214</span>
+                        <span>❤️ 25</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://daylambanh.edu.vn/wp-content/uploads/2018/12/sanwich-ga-nuong-pho-mai-600x400.jpg" alt="Sandwich phô mai nướng">
+                    <h3>Sandwich phô mai nướng</h3>
+                    <p class="time">10 phút</p>
+                    <p class="match">90% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 84</span>
+                        <span>❤️ 21</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://th.bing.com/th/id/OIP.y1b_DsM5UyrNkYi61j86XQHaHa?w=169&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.2&pid=1.7&rm=3&ucfimg=1" alt="Khoai lang tím">
+                    <h3>Khoai lang tím</h3>
+                    <p class="time">20 phút</p>
+                    <p class="match">85% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 4888</span>
+                        <span>❤️ 1412</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://haisanxanh.com/uploads/images/cach-che-bien-ca-hoi-ap-chao-thom-ngon.jpg" alt="Cá Hồi áp chảo">
+                    <h3>Cá Hồi áp chảo</h3>
+                    <p class="time">15 phút</p>
+                    <p class="match">70% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 3797</span>
+                        <span>❤️ 2211</span>
+                    </div>
+                </div>
+
+                <div class="recipe-card">
+                    <img src="https://api.sovaba.travel/uploads/bun_hen_mai_xa_d974f7ba64.jpg" alt="Bún hến Mai Xa - Quảng Trị">
+                    <h3>Bún hến Mai Xa - Quảng Trị</h3>
+                    <p class="time">16 phút</p>
+                    <p class="match">90% thành phần có sẵn</p>
+                    <div class="stats">
+                        <span>👁 1912</span>
+                        <span>❤️ 81</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <button class="btn-view-more">Xem thêm</button>
+    </main>
+
+    <!-- Favorites Section -->
+    <section class="favorites">
+        <div class="favorites-grid">
+            <div class="recipe-card">
+                <img src="https://haisanxanh.com/uploads/images/cach-che-bien-ca-hoi-ap-chao-thom-ngon.jpg" alt="Cá Hồi áp chảo">
+                <h3>Cá Hồi áp chảo</h3>
+                <p class="time">15 phút</p>
+                <p class="match">70% thành phần có sẵn</p>
+                <div class="stats">
+                    <span>👁 7875</span>
+                    <span>❤️ 2211</span>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <img src="https://png.pngtree.com/background/20230522/original/pngtree-three-fried-eggs-served-on-a-plate-with-parsley-picture-image_2689344.jpg" alt="Trứng rán">
+                <h3>Trứng rán</h3>
+                <p class="time">15 phút</p>
+                <p class="match">85% thành phần có sẵn</p>
+                <div class="stats">
+                    <span>👁 112</span>
+                    <span>❤️ 62</span>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <img src="https://hotvteen.vn/wp-content/uploads/2023/01/mi-y-ca-chua2.jpg" alt="Mỳ Ý cà chua">
+                <h3>Mỳ Ý cà chua</h3>
+                <p class="time">30 phút</p>
+                <p class="match">85% thành phần có sẵn</p>
+                <div class="stats">
+                    <span>👁 273</span>
+                    <span>❤️ 97</span>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <img src="https://th.bing.com/th/id/OIP.MlTxVjaFRDHZHMKo6qkaKwHaE8?w=270&h=180&c=7&r=0&o=7&cb=ucfimg2&dpr=1.2&pid=1.7&rm=3&ucfimg=1" alt="Cháo Gà">
+                <h3>Cháo Gà</h3>
+                <p class="time">30 phút</p>
+                <p class="match">75% thành phần có sẵn</p>
+                <div class="stats">
+                    <span>👁 3912</span>
+                    <span>❤️ 706</span>
+                </div>
+            </div>
+
+            <div class="recipe-card">
+                <img src="https://api.sovaba.travel/uploads/bun_hen_mai_xa_d974f7ba64.jpg" alt="Bún hến Mai Xa - Quảng Trị">
+                <h3>Bún hến Mai Xa - Quảng Trị</h3>
+                <p class="time">16 phút</p>
+                <p class="match">90% thành phần có sẵn</p>
+                <div class="stats">
+                    <span>👁 1912</span>
+                    <span>❤️ 81</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar-favorites">
+            <h2>YÊU<br>THÍCH<br>CỦA<br>TÔI</h2>
+        </div>
+    </section>
+
+    <button class="btn-leftover-chef">LEFTOVER CHEF HIỆN CÓ</button>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <div class="stat-icon">👤</div>
+            <p>9797 người dùng</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">🍜</div>
+            <p>7512 người dùng</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">💡</div>
+            <p>110,297 lần gợi ý</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon">⭐</div>
+            <p>2025 đánh giá</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <h2>Leftover<br>Chef</h2>
+        </div>
+        
+        <div class="footer-content">
+            <div class="footer-column">
+                <a href="#">Về Leftover Chef</a>
+                <a href="#">Trang chủ</a>
+                <a href="#">Trung tâm hỗ trợ</a>
+            </div>
+            
+            <div class="footer-column">
+                <p>Email hỗ trợ: leftoverchef@gmail.com</p>
+                <a href="#">Chính sách bảo mật</a>
+                <a href="#">Điều khoản dịch vụ</a>
+            </div>
+            
+            <div class="footer-column">
+                <a href="#" class="app-button">
+                    <span class="apple-icon">🍎</span>
+                    <div>
+                        <small>Tải xuống trên</small>
+                        <strong>App Store</strong>
+                    </div>
+                </a>
+                <a href="#" class="app-button">
+                    <span class="play-icon">▶️</span>
+                    <div>
+                        <small>Tải xuống trên</small>
+                        <strong>Google Play</strong>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Kiểm tra trạng thái đăng nhập khi trang load
+        window.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        function checkLoginStatus() {
+            // Lấy thông tin user từ localStorage
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            
+            const userName = document.getElementById('user-name');
+            const registerLink = document.getElementById('register-link');
+            const loginLink = document.getElementById('login-link');
+            const logoutLink = document.getElementById('logout-link');
+            
+            if (user && user.name) {
+                // Nếu đã đăng nhập
+                userName.textContent = user.name;
+                userName.style.fontWeight = 'bold';
+                
+                // Ẩn nút đăng ký và đăng nhập
+                registerLink.style.display = 'none';
+                loginLink.style.display = 'none';
+                
+                // Hiện nút đăng xuất
+                logoutLink.style.display = 'inline-block';
+            } else {
+                // Nếu chưa đăng nhập
+                userName.textContent = 'Tôi';
+                registerLink.style.display = 'inline-block';
+                loginLink.style.display = 'inline-block';
+                logoutLink.style.display = 'none';
+            }
+        }
+
+        function handleLogout() {
+            // Xóa thông tin user
+            localStorage.removeItem('currentUser');
+            
+            // Thông báo
+            alert('Đã đăng xuất thành công!');
+            
+            // Cập nhật lại giao diện
+            checkLoginStatus();
+        }
+    </script>
+</body>
+</html>

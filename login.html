@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Leftover Chef</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <span class="chef-icon">👨‍🍳</span>
+            <a href="index.html" class="logo-text" style="color: white; text-decoration: none;">Leftover Chef</a>
+        </div>
+        <nav>
+            <a href="index.html" class="nav-link">Trang chủ</a>
+            <a href="register.html" class="nav-link">Đăng ký</a>
+            <span class="help-icon">❓</span>
+        </nav>
+    </header>
+
+    <!-- Login Form -->
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-logo">
+                <h1>Leftover<br>Chef</h1>
+                <span class="chef-icon-auth">👨‍🍳</span>
+            </div>
+            
+            <h2>Đăng nhập</h2>
+            <p class="auth-subtitle">Chào mừng bạn quay trở lại!</p>
+            
+            <form class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" name="password" placeholder="Nhập mật khẩu" required>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Ghi nhớ đăng nhập</label>
+                </div>
+                
+                <button type="submit" class="btn-auth">Đăng nhập</button>
+                
+                <a href="#" class="forgot-password">Quên mật khẩu?</a>
+            </form>
+            
+            <div class="auth-divider">
+                <span>hoặc</span>
+            </div>
+            
+            <div class="social-login">
+                <button class="btn-social btn-google">
+                    <span>🔍</span>
+                    Đăng nhập với Google
+                </button>
+                <button class="btn-social btn-facebook">
+                    <span>📘</span>
+                    Đăng nhập với Facebook
+                </button>
+            </div>
+            
+            <p class="auth-footer">
+                Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Xử lý đăng nhập (demo)
+            if (email && password) {
+                // Lấy tên từ email (phần trước @)
+                const userName = email.split('@')[0];
+                
+                // Lưu thông tin user vào localStorage
+                const user = {
+                    name: userName.charAt(0).toUpperCase() + userName.slice(1),
+                    email: email
+                };
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                alert('Đăng nhập thành công! Chào mừng ' + user.name);
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
